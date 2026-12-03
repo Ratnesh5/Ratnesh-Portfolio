@@ -1,3 +1,4 @@
+import { sitePath } from './paths.js';
 export const profile = {
   name: 'Ratnesh Ganesh Jhavar',
   firstName: 'Ratnesh',
@@ -8,8 +9,8 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/ratnesh-jhavar05102005',
   contributions: 'https://github.com/ankidroid/Anki-Android/pulls?q=author%3ARatnesh5+is%3Amerged',
   playStore: 'https://play.google.com/store/apps/details?id=com.ichi2.anki',
-  resume: '/assets/ratnesh-jhavar-resume.pdf',
-  portrait: '/assets/ratnesh-hoodie.webp',
+  resume: sitePath('assets/ratnesh-jhavar-resume.pdf'),
+  portrait: sitePath('assets/ratnesh-hoodie.webp'),
 };
 
 export const topics = [

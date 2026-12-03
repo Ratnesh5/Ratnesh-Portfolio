@@ -1,3 +1,4 @@
+import { sitePath } from './paths.js';
 import { profile, topics, projects } from './content.js';
 import { icon } from './icons.js';
 import { answer, escapeText, projectDetail, resumeLink } from './answers.js';
@@ -6,7 +7,8 @@ import { attachCursor } from './cursor.js';
 const app = document.getElementById('app');
 const dialog = document.getElementById('dialog');
 const dialogBody = document.getElementById('dialog-body');
-const isChat = () => /^\/chat(?:\/|$)/.test(location.pathname);
+const chatPath = sitePath('chat/');
+const isChat = () => [chatPath, chatPath.slice(0, -1), chatPath + 'index.html'].includes(location.pathname);
 let turns = [];
 let quickOpen = true;
 let extraOpen = false;
@@ -14,7 +16,7 @@ let previousProject;
 let detachCursor;
 const extras = ['Where do you study?', 'Tell me about AnkiDroid.', 'What are your achievements?', 'How can I contact you?', 'Can I download your résumé?'];
 const avatar = '<span class="smiley" role="img" aria-label="Smiling yellow face"></span>';
-const topLink = () => resumeLink(`<img src="/assets/document.svg" width="24" height="24" alt=""><span class="wide-label">Download my résumé</span><span class="short-label">Résumé</span>${icon('next',15)}`).replace('<a ', '<a class="top-pill" ');
+const topLink = () => resumeLink(`<img src="${sitePath('assets/document.svg')}" width="24" height="24" alt=""><span class="wide-label">Download my résumé</span><span class="short-label">Résumé</span>${icon('next',15)}`).replace('<a ', '<a class="top-pill" ');
 const topicButtons = () => topics.map((t,i)=>`<button class="topic tone-${i}" data-topic="${i}">${icon(t.icon,16)}<span>${t.name}</span></button>`).join('');
 const composer = chat => `<form class="composer ${chat?'chat-composer':''}" role="search" aria-label="Ask about Ratnesh"><input name="question" aria-label="Ask a question about Ratnesh" autocomplete="off" maxlength="600" placeholder="Ask me anything${chat?'':'…'}" required><button type="submit" aria-label="Submit question" disabled>${icon(chat?'up':'arrow',22)}</button></form>`;
 
@@ -42,7 +44,7 @@ function chat() {
   detachCursor?.();
   detachCursor=undefined;
   previousProject = undefined;
-  app.innerHTML = `${topLink()}<main class="chat-layout"><header class="chat-head"><a class="home-link" href="/" data-action="home" aria-label="Return to homepage" title="Home">${avatar}</a><button class="info-button" data-action="about" aria-label="About this portfolio">${icon('info',24)}</button></header><div class="transcript" aria-label="Portfolio conversation"><div class="thread">${turns.length?turns.map(turnMarkup).join(''):'<div class="empty-chat"><h1>What would you like to know?</h1><p>Choose a topic or ask about my work.</p></div>'}</div></div><footer class="dock"><div class="dock-tools">${dock()}</div>${composer(true)}<a class="credit" href="/" data-action="home">Ratnesh Jhavar</a></footer></main>`;
+  app.innerHTML = `${topLink()}<main class="chat-layout"><header class="chat-head"><a class="home-link" href="${sitePath()}" data-action="home" aria-label="Return to homepage" title="Home">${avatar}</a><button class="info-button" data-action="about" aria-label="About this portfolio">${icon('info',24)}</button></header><div class="transcript" aria-label="Portfolio conversation"><div class="thread">${turns.length?turns.map(turnMarkup).join(''):'<div class="empty-chat"><h1>What would you like to know?</h1><p>Choose a topic or ask about my work.</p></div>'}</div></div><footer class="dock"><div class="dock-tools">${dock()}</div>${composer(true)}<a class="credit" href="${sitePath()}" data-action="home">Ratnesh Jhavar</a></footer></main>`;
   refreshRails();
   if (turns.length) requestAnimationFrame(scrollToAnswer);
 }
@@ -70,7 +72,7 @@ function ask(value) {
   if (dialog.open) dialog.close();
   const inChat = isChat();
   turns = [...(inChat ? turns : []), question];
-  history.pushState({turns},'',`/chat?query=${encodeURIComponent(question)}`);
+  history.pushState({turns},'',`${chatPath}?query=${encodeURIComponent(question)}`);
   extraOpen = false;
   if (!inChat) chat();
   else {
@@ -131,11 +133,11 @@ document.addEventListener('click', e=>{
     case 'close': dialog.close();break;
     case 'start':
       dialog.close();
-      if (!isChat()) {history.pushState({},'','/chat');restore();}
+      if (!isChat()) {history.pushState({},'',chatPath);restore();}
       app.querySelector('.composer input')?.focus();break;
     case 'home':
       if (e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
-      e.preventDefault();history.pushState({},'','/');restore();document.title='Ratnesh Jhavar · Portfolio';
+      e.preventDefault();history.pushState({},'',sitePath());restore();document.title='Ratnesh Jhavar · Portfolio';
       app.querySelector('h1')?.scrollIntoView({block:'nearest'});break;
     case 'toggle': quickOpen=!quickOpen;extraOpen=false;updateDock('[data-action="toggle"]');break;
     case 'more': extraOpen=!extraOpen;updateDock(extraOpen?'[data-extra]':'[data-action="more"]');break;

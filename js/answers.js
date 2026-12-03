@@ -1,3 +1,4 @@
+import { sitePath } from './paths.js';
 import { profile, projects, topics, education, skillGroups, organizations, hobbies, contests } from './content.js';
 import { icon } from './icons.js';
 
@@ -8,7 +9,7 @@ export const resumeLink = (label = 'Download résumé') => `<a href="${profile.r
 const edu = () => `<h2>Education</h2><dl class="timeline">${education.map(([place, degree, dates, grade]) => `<div><dt>${place}</dt><dd>${degree}</dd><dd class="muted">${dates} · ${grade}</dd></div>`).join('')}</dl>`;
 function organizationCard(org) {
   return `<section class="org-card">
-    <header><img src="/assets/${org.logo}" width="52" height="52" alt="">
+    <header><img src="${sitePath('assets/' + org.logo)}" width="52" height="52" alt="">
       <div><h3>${org.name}</h3><span class="muted">${org.repo}</span></div></header>
     <p>${org.purpose}</p><p>${org.contribution}</p>
     <div class="links">${org.links.map(([label,url])=>external(url,label)).join('')}</div>
@@ -32,7 +33,7 @@ const me = () => `
 const skills = () => `<h2 class="large">Skills &amp; Expertise</h2>${skillGroups.map(([title, svg, values]) => `<section class="skill-group"><h3>${icon(svg)} ${title}</h3>${tags(values)}</section>`).join('')}`;
 function hobbyCard(hobby) {
   return `<section class="hobby-card">
-    <img src="/assets/${hobby.image}" width="${hobby.width}" height="${hobby.height}" alt="${hobby.alt}" decoding="async">
+    <img src="${sitePath('assets/' + hobby.image)}" width="${hobby.width}" height="${hobby.height}" alt="${hobby.alt}" decoding="async">
     <div><h3>${hobby.name}</h3><p>${hobby.text}</p></div>
   </section>`;
 }
