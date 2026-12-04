@@ -3,6 +3,7 @@ import { profile, topics, projects } from './content.js';
 import { icon } from './icons.js';
 import { answer, escapeText, projectDetail, resumeLink } from './answers.js';
 import { attachCursor } from './cursor.js';
+import { smileyMarkup, attachSmiley } from './smiley.js';
 
 const app = document.getElementById('app');
 const dialog = document.getElementById('dialog');
@@ -14,8 +15,9 @@ let quickOpen = true;
 let extraOpen = false;
 let previousProject;
 let detachCursor;
+let detachSmiley;
 const extras = ['Where do you study?', 'Tell me about AnkiDroid.', 'What are your achievements?', 'How can I contact you?', 'Can I download your résumé?'];
-const avatar = '<span class="smiley" role="img" aria-label="Smiling yellow face"></span>';
+const avatar = smileyMarkup;
 const topLink = () => resumeLink(`<img src="${sitePath('assets/document.svg')}" width="24" height="24" alt=""><span class="wide-label">Download my résumé</span><span class="short-label">Résumé</span>${icon('next',15)}`).replace('<a ', '<a class="top-pill" ');
 const topicButtons = () => topics.map((t,i)=>`<button class="topic tone-${i}" data-topic="${i}">${icon(t.icon,16)}<span>${t.name}</span></button>`).join('');
 const composer = chat => `<form class="composer ${chat?'chat-composer':''}" role="search" aria-label="Ask about Ratnesh"><input name="question" aria-label="Ask a question about Ratnesh" autocomplete="off" maxlength="600" placeholder="Ask me anything${chat?'':'…'}" required><button type="submit" aria-label="Submit question" disabled>${icon(chat?'up':'arrow',22)}</button></form>`;
@@ -28,6 +30,8 @@ function home() {
   app.querySelector('.hero').before(canvas);
   detachCursor?.();
   detachCursor=attachCursor(canvas);
+  detachSmiley?.();
+  detachSmiley=attachSmiley(app);
 }
 
 function dock() {
@@ -46,6 +50,8 @@ function chat() {
   previousProject = undefined;
   app.innerHTML = `${topLink()}<main class="chat-layout"><header class="chat-head"><a class="home-link" href="${sitePath()}" data-action="home" aria-label="Return to homepage" title="Home">${avatar}</a><button class="info-button" data-action="about" aria-label="About this portfolio">${icon('info',24)}</button></header><div class="transcript" aria-label="Portfolio conversation"><div class="thread">${turns.length?turns.map(turnMarkup).join(''):'<div class="empty-chat"><h1>What would you like to know?</h1><p>Choose a topic or ask about my work.</p></div>'}</div></div><footer class="dock"><div class="dock-tools">${dock()}</div>${composer(true)}<a class="credit" href="${sitePath()}" data-action="home">Ratnesh Jhavar</a></footer></main>`;
   refreshRails();
+  detachSmiley?.();
+  detachSmiley=attachSmiley(app);
   if (turns.length) requestAnimationFrame(scrollToAnswer);
 }
 

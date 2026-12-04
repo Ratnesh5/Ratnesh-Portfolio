@@ -27,18 +27,92 @@ button svg, a svg { flex-shrink: 0; }
 .hero h1 { margin: 4px 0 0; font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
 .portrait-stage { width: min(576px,100%); aspect-ratio: 16 / 9; margin: 23px 0 5px; display: grid; place-items: center; }
 .smiley {
-  display: block; position: relative; width: 1em; height: 1em; border-radius: 50%;
-  background:
-    radial-gradient(ellipse .013em .018em at 33.8% 36.4%, #fffdf0 12%, transparent 95%),
-    radial-gradient(ellipse .013em .018em at 63.8% 36.4%, #fffdf0 12%, transparent 95%),
-    radial-gradient(ellipse .05em .078em at 35% 39%, #554027 2%, #24170d 68%, #160e09 93%, transparent 100%),
-    radial-gradient(ellipse .05em .078em at 65% 39%, #554027 2%, #24170d 68%, #160e09 93%, transparent 100%),
-    radial-gradient(ellipse 37% 22% at 32% 19%, #ffffefb3, transparent 85%),
-    radial-gradient(circle at 35% 29%, #fff383 0%, #ffe049 34%, #ffce24 56%, #f5ae11 77%, #d88408 97%);
-  box-shadow: inset -.026em -.044em .073em #a8620847, inset .012em .019em .039em #fff9b8b3;
+  --head-x: 0deg;
+  --head-y: 0deg;
+  --head-z: 0deg;
+  --head-tx: 0em;
+  --head-ty: 0em;
+  --eye-tx: 0em;
+  --eye-ty: 0em;
+  --light-x: 35%;
+  --light-y: 29%;
+  --glare-x: 32%;
+  --glare-y: 19%;
+  display: block;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  perspective: 3.2em;
 }
-.smiley::after { content: ''; position: absolute; width: 62%; height: 20%; left: 19%; top: 52%; box-sizing: border-box; border: max(2px,.027em) solid #382411; border-top: 0; border-radius: 0 0 50% 50% / 0 0 100% 100%; filter: drop-shadow(0 .006em .002em #fff1a8); }
-.portrait-stage .smiley::before { content: ''; position: absolute; left: 18%; right: 14%; height: 6%; bottom: -7%; border-radius: 50%; background: radial-gradient(ellipse, #836c412a, transparent 72%); }
+.smiley-sphere {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--head-tx), var(--head-ty), 0) rotateZ(var(--head-z));
+  background:
+    radial-gradient(ellipse 37% 22% at var(--glare-x) var(--glare-y), #ffffefb3, transparent 85%),
+    radial-gradient(circle at var(--light-x) var(--light-y), #fff383 0%, #ffe049 34%, #ffce24 56%, #f5ae11 77%, #d88408 97%);
+  box-shadow: inset -.026em -.044em .073em #a8620847, inset .012em .019em .039em #fff9b8b3;
+  will-change: transform;
+}
+.smiley-face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--head-y)) rotateX(var(--head-x));
+  will-change: transform;
+}
+.smiley-eye {
+  position: absolute;
+  top: 31.2%;
+  width: .1em;
+  height: .156em;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, #554027 4%, #24170d 68%, #160e09 95%);
+  transform: translateZ(.35em) scale(.89) translate3d(var(--eye-tx), var(--eye-ty), 0);
+  will-change: transform;
+}
+.smiley-eye.left { left: 30%; }
+.smiley-eye.right { left: 60%; }
+.smiley-eye::after {
+  content: '';
+  position: absolute;
+  left: 25%;
+  top: 22%;
+  width: 26%;
+  height: 23%;
+  border-radius: 50%;
+  background: #fffdf0;
+  transform: translate3d(calc(var(--eye-tx) * .25), calc(var(--eye-ty) * .25), 0);
+}
+.smiley-mouth {
+  position: absolute;
+  width: 62%;
+  height: 20%;
+  left: 19%;
+  top: 52%;
+  box-sizing: border-box;
+  border: max(2px,.027em) solid #382411;
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  filter: drop-shadow(0 .006em .002em #fff1a8);
+  transform: translateZ(.35em) scale(.89);
+}
+.portrait-stage .smiley::before {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 14%;
+  height: 6%;
+  bottom: -7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #836c412a, transparent 72%);
+  transform: translate3d(calc(var(--head-tx) * .65), 0, 0);
+}
 .portrait-stage .smiley { font-size: min(46vw, 258px); }
 .composer { width: min(100%,512px); height: 62px; display: flex; align-items: center; padding: 8px; padding-left: 24px; border: 1px solid #e4e4e7; border-radius: 999px; background: white; }
 .composer:focus-within { border-color: #8bb8e7; box-shadow: 0 0 0 3px #0171e30c; }
